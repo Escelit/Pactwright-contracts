@@ -8,8 +8,8 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-19 |
-| Progress | **75 / 81 tasks (93%)** |
+| Last updated | 2026-12-20 |
+| Progress | **76 / 82 tasks (93%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -20,7 +20,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 | Foundations (this repo) | 9 | 9 | 100% |
 | Phase 1 — Contracts MVP | 56 | 56 | 100% |
 | Phase 7 — v1 | 1 | 1 | 100% |
-| Cross-cutting (this repo) | 9 | 9 | 100% |
+| Cross-cutting (this repo) | 10 | 10 | 100% |
 | Phase 8 — Audit and mainnet | 5 | 0 | 0% |
 | Phase 9 — v2 | 1 | 0 | 0% |
 
@@ -134,11 +134,13 @@ Ongoing work whose issues live in this repo.
 - [x] **XC-23** `docs/RUNBOOK-local-network.md`: an empty machine to an opened and settled pact on a local network, on a test token the guide deploys itself, with every command and its real output recorded and the teardown at the end — wave · M · C-21 · #99 · `docs/local-runbook-glossary-96-98-99-100` (2026-12-17)
 - [x] **XC-24** `pactwright-testutils` crate docs: the module-level page a newcomer reads before `builder.rs`, and the crate's first doc examples, compiled by `cargo test --doc` (0 → 2) — wave · S · XC-20 · #100 · `docs/local-runbook-glossary-96-98-99-100` (2026-12-17)
 - [x] **XC-25** `docs/ERRORS.md`: every contract error code (1–15) mapped to its name, meaning and the entrypoints that return it, checked against the source with `grep`, and linked from the README — wave · T · C-02 · #91 · `wave/contracts-issues-91-95-139-150` (2026-12-18)
+- [x] **XC-26** `scripts/check-budget-toml-schema.py`: validate `budget.toml` structure, entrypoint coverage against `contracts/pact/src/lib.rs`, and 1.15x headroom, with unit tests in `scripts/test_check_budget_toml_schema.py` — wave · T · C-21 · #223 · `fix/issue-223-check-budget-toml-schema` (2026-12-20)
 
 ## Update log
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-20 | `fix/issue-223-check-budget-toml-schema` (#223) | XC-26 (new, `[x]`) | Added `scripts/check-budget-toml-schema.py` and `scripts/test_check_budget_toml_schema.py` validating `budget.toml` schema, entrypoint coverage against `contracts/pact/src/lib.rs`, positive/non-negative integer limits, and 1.15x headroom against `docs/benchmarks/2026-10-28-testnet.json`. Progress 75/81 (93%) → **76/82 (93%)**. |
 | 2026-12-19 | `feat/pact-sign-exit-codes-inspect-cert` (#160, #161, #163, #166) | C-53, C-54, C-55, C-56 (new, `[x]`) | `pact-sign` gets one exit-code table (0/1/2/3) and a global `--json` error envelope for every subcommand, `inspect-cert` (offline leaf, amount and Merkle check of a Studio certificate), `stroops` (exact integer decimal ⇄ stroop conversion) and a README covering every subcommand, kept in sync with `--help` by `tests/readme_sync.rs`. Behaviour change: malformed `verify-merkle` input and a short proof entry now exit 1 instead of 2, and an unreadable `--body-file` exits 3 instead of 1. Tool-only; no contract, `hashing.rs`, workflow, vendor or lockfile change. Progress 71/77 (92%) → **75/81 (93%)**. |
 | 2026-12-18 | `wave/vector-integrity` (#181–184) | C-49, C-50, C-51, C-52 (new, `[x]`) | Added chained receipt, OpenParams XDR, byte order and vendored WASM regression tests. |
 | 2026-12-18 | `wave/contracts-issues-91-95-139-150` (#150, #139, #95, #91) | C-46, C-47, C-48, XC-25 (all new, `[x]`) | Four issues in one branch: `pact-sign sign-delivery`/`verify-delivery` with `delivery.rs` and vector/binary/negative tests (#150, C-46); `test/integration_refund_vault.rs` covering M0 full/partial refund, double-refund, one-stroop-short, unauthorized caller and vault/escrow isolation with the vendored `refund_vault.wasm` and M2 `pact` on one SAC (#139, C-47); `scripts/deploy.sh --dry-run` validates all inputs and prints redacted `stellar` commands with no network call (#95, C-48); `docs/ERRORS.md` maps all 15 codes to names, meanings and entrypoints, checked with grep, and the README links it (#91, XC-25). No core-team path, vendor WASM, workflow or lockfile changed. |
