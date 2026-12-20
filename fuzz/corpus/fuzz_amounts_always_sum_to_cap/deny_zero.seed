@@ -1,0 +1,6 @@
+cap_raw=9999999
+amount_raw=0
+actual_raw=0
+wild_actual=-1
+deny=true
+settle=false

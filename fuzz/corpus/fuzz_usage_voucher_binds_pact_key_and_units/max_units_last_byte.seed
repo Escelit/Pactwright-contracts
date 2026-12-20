@@ -1,0 +1,5 @@
+sig_lo=ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+signed_raw=10000
+other_raw=1
+byte_idx=63
+key_seed=7
